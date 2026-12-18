@@ -20,6 +20,10 @@
 # @param emerge_command
 #   Absolute path to the `emerge` command.
 #
+# @param control_level
+#   Integer value, default zero corresponds to current behaviour.
+#   Future finite values define improved (but not necessarily fully compatible)
+#   handling of how Puppet exactly implements the portage handling.
 #
 # @see emerge(1) http://dev.gentoo.org/~zmedico/portage/doc/man/emerge.1.html
 # @see make.conf(5) http://dev.gentoo.org/~zmedico/portage/doc/man/make.conf.5.html
@@ -29,6 +33,7 @@ class portage (
   Boolean $make_conf_remerge,
   Stdlib::Unixpath $make_conf,
   Stdlib::Unixpath $emerge_command,
+  Integer[0, 0] $control_level,
 ) {
   include portage::install
 

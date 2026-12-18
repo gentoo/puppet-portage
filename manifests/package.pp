@@ -98,6 +98,8 @@ define portage::package (
   Optional[String] $unmask_slot = undef,
   Optional[String] $unmask_target = undef,
 ) {
+  include portage
+
   $atom = $ensure ? {
     /(present|absent|purged|held|installed|latest)/ => $name,
     /./ => "=${name}-${ensure}",
