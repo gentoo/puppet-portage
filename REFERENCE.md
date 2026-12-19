@@ -14,6 +14,8 @@ webapp-config, eselect, and portage-utils).
 
 * [`portage::makeconf`](#portage--makeconf): Manages a fragment of Gentoo's make.conf via concat.
 * [`portage::package`](#portage--package): Configures and install portage backed packages
+* [`portage::package::level0`](#portage--package--level0): Configures and install portage backed packages, level 0
+* [`portage::package::level1`](#portage--package--level1): Configures and install portage backed packages, level 1
 * [`portage::postsync`](#portage--postsync): Installs a custom Portage postsync script.
 
 ### Resource types
@@ -46,6 +48,7 @@ The following parameters are available in the `portage` class:
 * [`make_conf_remerge`](#-portage--make_conf_remerge)
 * [`make_conf`](#-portage--make_conf)
 * [`emerge_command`](#-portage--emerge_command)
+* [`control_level`](#-portage--control_level)
 
 ##### <a name="-portage--manage_make_conf"></a>`manage_make_conf`
 
@@ -82,6 +85,16 @@ Data type: `Stdlib::Unixpath`
 Absolute path to the `emerge` command.
 
 Default value: `'/usr/bin/emerge'`
+
+##### <a name="-portage--control_level"></a>`control_level`
+
+Data type: `Integer[0, 1]`
+
+Integer value, default zero corresponds to current behaviour.
+Future finite values define improved (but not necessarily fully compatible)
+handling of how Puppet exactly implements the portage handling.
+
+Default value: `0`
 
 ### <a name="portage--install"></a>`portage::install`
 
@@ -340,7 +353,7 @@ Configures and install portage backed packages
 
 #### Examples
 
-##### 
+#####
 
 ```puppet
 portage::package { 'app-admin/puppet':
@@ -518,6 +531,312 @@ Default value: `undef`
 Data type: `Optional[String]`
 
 An optional slot specification for package unmask
+
+Default value: `undef`
+
+### <a name="portage--package--level0"></a>`portage::package::level0`
+
+Configures and install portage backed packages, level 0
+
+#### Parameters
+
+The following parameters are available in the `portage::package::level0` defined type:
+
+* [`ensure`](#-portage--package--level0--ensure)
+* [`target`](#-portage--package--level0--target)
+* [`use`](#-portage--package--level0--use)
+* [`use_version`](#-portage--package--level0--use_version)
+* [`use_slot`](#-portage--package--level0--use_slot)
+* [`use_target`](#-portage--package--level0--use_target)
+* [`accept_keywords`](#-portage--package--level0--accept_keywords)
+* [`accept_keywords_version`](#-portage--package--level0--accept_keywords_version)
+* [`accept_keywords_slot`](#-portage--package--level0--accept_keywords_slot)
+* [`accept_keywords_target`](#-portage--package--level0--accept_keywords_target)
+* [`mask_version`](#-portage--package--level0--mask_version)
+* [`mask_slot`](#-portage--package--level0--mask_slot)
+* [`mask_target`](#-portage--package--level0--mask_target)
+* [`unmask_version`](#-portage--package--level0--unmask_version)
+* [`unmask_slot`](#-portage--package--level0--unmask_slot)
+* [`unmask_target`](#-portage--package--level0--unmask_target)
+
+##### <a name="-portage--package--level0--ensure"></a>`ensure`
+
+Data type: `Stdlib::Ensure::Package`
+
+
+
+Default value: `'present'`
+
+##### <a name="-portage--package--level0--target"></a>`target`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level0--use"></a>`use`
+
+Data type: `Optional[Array[Pattern[/\A\S+\z/]]]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level0--use_version"></a>`use_version`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level0--use_slot"></a>`use_slot`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level0--use_target"></a>`use_target`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level0--accept_keywords"></a>`accept_keywords`
+
+Data type: `Optional[Array[Pattern[/\A\S+\z/]]]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level0--accept_keywords_version"></a>`accept_keywords_version`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level0--accept_keywords_slot"></a>`accept_keywords_slot`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level0--accept_keywords_target"></a>`accept_keywords_target`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level0--mask_version"></a>`mask_version`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level0--mask_slot"></a>`mask_slot`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level0--mask_target"></a>`mask_target`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level0--unmask_version"></a>`unmask_version`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level0--unmask_slot"></a>`unmask_slot`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level0--unmask_target"></a>`unmask_target`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+### <a name="portage--package--level1"></a>`portage::package::level1`
+
+Configures and install portage backed packages, level 1
+
+#### Parameters
+
+The following parameters are available in the `portage::package::level1` defined type:
+
+* [`ensure`](#-portage--package--level1--ensure)
+* [`target`](#-portage--package--level1--target)
+* [`use`](#-portage--package--level1--use)
+* [`use_version`](#-portage--package--level1--use_version)
+* [`use_slot`](#-portage--package--level1--use_slot)
+* [`use_target`](#-portage--package--level1--use_target)
+* [`accept_keywords`](#-portage--package--level1--accept_keywords)
+* [`accept_keywords_version`](#-portage--package--level1--accept_keywords_version)
+* [`accept_keywords_slot`](#-portage--package--level1--accept_keywords_slot)
+* [`accept_keywords_target`](#-portage--package--level1--accept_keywords_target)
+* [`mask_version`](#-portage--package--level1--mask_version)
+* [`mask_slot`](#-portage--package--level1--mask_slot)
+* [`mask_target`](#-portage--package--level1--mask_target)
+* [`unmask_version`](#-portage--package--level1--unmask_version)
+* [`unmask_slot`](#-portage--package--level1--unmask_slot)
+* [`unmask_target`](#-portage--package--level1--unmask_target)
+
+##### <a name="-portage--package--level1--ensure"></a>`ensure`
+
+Data type: `Stdlib::Ensure::Package`
+
+
+
+Default value: `'present'`
+
+##### <a name="-portage--package--level1--target"></a>`target`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level1--use"></a>`use`
+
+Data type: `Optional[Array[Pattern[/\A\S+\z/]]]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level1--use_version"></a>`use_version`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level1--use_slot"></a>`use_slot`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level1--use_target"></a>`use_target`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level1--accept_keywords"></a>`accept_keywords`
+
+Data type: `Optional[Array[Pattern[/\A\S+\z/]]]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level1--accept_keywords_version"></a>`accept_keywords_version`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level1--accept_keywords_slot"></a>`accept_keywords_slot`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level1--accept_keywords_target"></a>`accept_keywords_target`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level1--mask_version"></a>`mask_version`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level1--mask_slot"></a>`mask_slot`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level1--mask_target"></a>`mask_target`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level1--unmask_version"></a>`unmask_version`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level1--unmask_slot"></a>`unmask_slot`
+
+Data type: `Optional[String]`
+
+
+
+Default value: `undef`
+
+##### <a name="-portage--package--level1--unmask_target"></a>`unmask_target`
+
+Data type: `Optional[String]`
+
+
 
 Default value: `undef`
 
@@ -956,4 +1275,3 @@ Default value: `no`
 ##### <a name="-webapp--user"></a>`user`
 
 The user who owns installed configuration files.
-
