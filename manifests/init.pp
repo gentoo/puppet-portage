@@ -33,7 +33,7 @@ class portage (
   Boolean $make_conf_remerge,
   Stdlib::Unixpath $make_conf,
   Stdlib::Unixpath $emerge_command,
-  Integer[0, 0] $control_level,
+  Integer[0, 1] $control_level,
 ) {
   include portage::install
 
