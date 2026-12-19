@@ -31,6 +31,8 @@ define portage::postsync (
   Optional[String] $content = undef,
   Optional[String] $source = undef,
 ) {
+  include portage
+
   if ($content and $source) or (!$content and !$source) {
     fail('One (and only one) of [$content, $source] must be specified')
   }
